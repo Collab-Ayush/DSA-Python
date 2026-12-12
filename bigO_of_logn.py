@@ -1,0 +1,28 @@
+# Here we are going to analyze the time complexity of a function that has a logarithmic time complexity, O(log n).
+
+def binary_search(arr, target):
+    low = 0
+    high = len(arr) - 1
+
+    while low <= high:
+        mid = (low+high)//2
+
+        if arr[mid] == target:
+            return mid
+    #check the right part
+        elif arr[mid] < target:
+            low = mid +1
+    #check the left part
+        else:
+            high = mid -1
+    return -1
+
+numbers = [10,20,30,40,50,60,70]
+# target = 70
+target = 50
+result = binary_search(numbers,target)
+
+if result != -1:
+    print("Element found at index:", result)
+else:
+    print("Element not found!")
